@@ -1,6 +1,6 @@
 module github.com/agentic-work/sunnen
 
-go 1.27.1
+go 1.27.4
 
 require (
 	github.com/agentic-work/solar v0.0.0-20261206142403-508bb746bb16

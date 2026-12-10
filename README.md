@@ -43,7 +43,7 @@ The pictures are from the built frontend in headless Chromium with software rend
 
 ### Prerequisites
 
-- Go **1.27.1+**
+- Go **1.27.4+**
 - Node.js **24+** (LTS) and npm
 - Wails **v2** CLI: `go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0`, then check with `wails doctor`
 
