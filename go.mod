@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/agentic-work/solar v0.1.0
-	github.com/ringsaturn/tzf/v2 v2.1.2
+	github.com/ringsaturn/tzf/v2 v2.3.0
 	github.com/wailsapp/wails/v2 v2.17.1
 	github.com/zalando/go-keyring v0.2.8
 )
@@ -29,7 +29,7 @@ require (
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect
 	github.com/pkg/errors v0.9.1 // indirect
-	github.com/ringsaturn/tzf-dist v0.0.2026-d-fix1 // indirect
+	github.com/ringsaturn/tzf-dist v0.0.2026-f // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/samber/lo v1.53.0 // indirect
 	github.com/tkrajina/go-reflector v0.5.8 // indirect
