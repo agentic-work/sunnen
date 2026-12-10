@@ -223,7 +223,7 @@ function createBrowserBackend(): Backend {
     },
 
     async AppInfo(): Promise<AppInfo> {
-      return { version: '1.2.0', build: 'browser', geocoderProvider: 'nominatim (browser)', go: 'n/a', imageryProvider: 'gibs', imageryKey: '' };
+      return { version: '1.2.1', build: 'browser', geocoderProvider: 'nominatim (browser)', go: 'n/a', imageryProvider: 'gibs', imageryKey: '' };
     },
 
     // A plain browser has no system key store, so no key can be saved or used here.

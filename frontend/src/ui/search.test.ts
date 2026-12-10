@@ -30,7 +30,7 @@ async function setup(geocoderProvider = 'maptiler') {
   const backend = {
     Search: vi.fn<(q: string) => Promise<Place[]>>(async () => [place()]),
     TimeZoneAt: vi.fn(async () => ({ name: 'Europe/Berlin', offsetMinutes: 60, abbrev: 'CET' })),
-    AppInfo: vi.fn(async () => ({ version: '1.2.0', build: 'dev', geocoderProvider, go: 'go', imageryProvider: 'gibs', imageryKey: '' })),
+    AppInfo: vi.fn(async () => ({ version: '1.2.1', build: 'dev', geocoderProvider, go: 'go', imageryProvider: 'gibs', imageryKey: '' })),
   };
   const store = createStore(initState());
   const flyTo = vi.fn();
@@ -339,7 +339,7 @@ describe('mountSearch without type-ahead', () => {
 
   it('switching to MapTiler in Settings turns type-ahead on at the next focus', async () => {
     const { backend, type, input } = await setup('nominatim');
-    backend.AppInfo.mockResolvedValue({ version: '1.2.0', build: 'dev', geocoderProvider: 'maptiler', go: 'go', imageryProvider: 'maptiler', imageryKey: '' });
+    backend.AppInfo.mockResolvedValue({ version: '1.2.1', build: 'dev', geocoderProvider: 'maptiler', go: 'go', imageryProvider: 'maptiler', imageryKey: '' });
     input.dispatchEvent(new Event('focus'));
     await flush();
     type('Paris');

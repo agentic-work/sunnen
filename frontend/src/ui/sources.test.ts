@@ -82,9 +82,9 @@ describe('settings: data sources', () => {
   });
 
   it('says which build this is, the licence and the credits', async () => {
-    setup({ AppInfo: vi.fn(async () => ({ version: '1.2.0', build: '20261207.1', geocoderProvider: 'x', go: 'go' })) } as Partial<Backend>);
+    setup({ AppInfo: vi.fn(async () => ({ version: '1.2.1', build: '20261207.1', geocoderProvider: 'x', go: 'go' })) } as Partial<Backend>);
     $('settings-open').click();
-    await vi.waitFor(() => expect($('about-version').textContent).toBe('Sunnen 1.2.0 (build 20261207.1)'));
+    await vi.waitFor(() => expect($('about-version').textContent).toBe('Sunnen 1.2.1 (build 20261207.1)'));
     const about = $('settings-about').textContent!;
     for (const part of ['AgenticWork LLC', 'MIT licence', 'NASA EOSDIS GIBS', 'AWS Terrain Tiles', 'OpenStreetMap contributors', 'MapLibre GL JS', 'Solar System Scope', 'THIRD_PARTY_NOTICES.md']) {
       expect(about).toContain(part);

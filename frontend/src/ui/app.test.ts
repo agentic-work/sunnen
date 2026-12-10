@@ -42,7 +42,7 @@ describe('bootApp', () => {
   });
 
   it('credits NASA imagery by default and never asks the map for a keyed source', async () => {
-    const AppInfo = vi.fn().mockResolvedValue({ version: '1.2.0', geocoderProvider: 'nominatim', go: 'go', imageryProvider: 'gibs', imageryKey: '' });
+    const AppInfo = vi.fn().mockResolvedValue({ version: '1.2.1', geocoderProvider: 'nominatim', go: 'go', imageryProvider: 'gibs', imageryKey: '' });
     const { root, view } = setup({ AppInfo });
     await vi.waitFor(() => expect(AppInfo).toHaveBeenCalled());
     await Promise.resolve();
@@ -52,7 +52,7 @@ describe('bootApp', () => {
   });
 
   it("switches to the user's own imagery key when the backend reports one", async () => {
-    const AppInfo = vi.fn().mockResolvedValue({ version: '1.2.0', geocoderProvider: 'maptiler', go: 'go', imageryProvider: 'maptiler', imageryKey: 'AbCd1234efGH5678ijkl' });
+    const AppInfo = vi.fn().mockResolvedValue({ version: '1.2.1', geocoderProvider: 'maptiler', go: 'go', imageryProvider: 'maptiler', imageryKey: 'AbCd1234efGH5678ijkl' });
     const { root, view } = setup({ AppInfo });
     await vi.waitFor(() => expect(view.setImageryKey).toHaveBeenCalledWith('AbCd1234efGH5678ijkl'));
     expect(root.querySelector('.ge-attrib')!.textContent).toContain('© MapTiler');
@@ -187,7 +187,7 @@ describe('bootApp: data sources', () => {
     });
     return { root, app, view, credits, subs };
   }
-  const info = (imageryKey: string) => ({ version: '1.2.0', geocoderProvider: 'x', go: 'go', imageryProvider: imageryKey ? 'maptiler' : 'gibs', imageryKey });
+  const info = (imageryKey: string) => ({ version: '1.2.1', geocoderProvider: 'x', go: 'go', imageryProvider: imageryKey ? 'maptiler' : 'gibs', imageryKey });
 
   it('mounts the settings button in the top bar and the live-data bar under the time bar', () => {
     const { root } = boot(vi.fn().mockResolvedValue(info('')));

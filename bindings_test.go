@@ -307,7 +307,7 @@ func TestSearchAndReverse(t *testing.T) {
 		t.Errorf("reverse = %+v (geocoder saw lon %v)", p, f.revLon)
 	}
 	t.Setenv("SUNNEN_MAPTILER_KEY", "")
-	want := AppInfoDTO{Version: "1.2.0", Build: "dev", GeocoderProvider: "fake", Go: runtime.Version(), ImageryProvider: "gibs"}
+	want := AppInfoDTO{Version: "1.2.1", Build: "dev", GeocoderProvider: "fake", Go: runtime.Version(), ImageryProvider: "gibs"}
 	if info := a.AppInfo(); info != want {
 		t.Errorf("AppInfo = %+v, want %+v", info, want)
 	}

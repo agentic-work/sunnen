@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag like v1.2.0 to build the installers and attach them to a draft
+# Push a tag like v1.2.1 to build the installers and attach them to a draft
 # GitHub Release. Review the draft, then publish it.
 #
 # Trust boundaries:
@@ -46,7 +46,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # the branch check below needs history
-      # v1.2.0 is a release; v1.2.0-rc.1 (anything after a dash) is a pre-release of it.
+      # v1.2.1 is a release; v1.2.1-rc.1 (anything after a dash) is a pre-release of it.
       - name: Tag must match the app version
         run: |
           version=$(grep -m1 '"productVersion"' wails.json | sed -E 's/.*"([0-9][^"]*)".*/\1/')

@@ -55,7 +55,7 @@ The Makefile adds `$HOME/go/bin` and `/opt/homebrew/bin` to `PATH`, so a `wails`
 make           # list all targets (same as `make help`)
 make dev       # wails dev: native window + Vite hot reload; browser dev server with live Go bindings at http://localhost:34115
 make build     # production build: darwin/universal (arm64+amd64), falls back to native arch -> build/bin/Sunnen.app
-make package   # build, ad-hoc sign and wrap the .app in dist/Sunnen-1.2.0-macOS.dmg (scripts/package-macos.sh)
+make package   # build, ad-hoc sign and wrap the .app in dist/Sunnen-1.2.1-macOS.dmg (scripts/package-macos.sh)
 make icon      # regenerate the app icon
 make clean     # remove build/bin and frontend/dist
 ```
@@ -74,16 +74,16 @@ Installers are on the [Releases](https://github.com/agentic-work/sunnen/releases
 
 ```sh
 # bump "productVersion" in wails.json, then:
-git tag v1.2.0 && git push origin v1.2.0
+git tag v1.2.1 && git push origin v1.2.1
 ```
 
 To build the installers on your own machines instead, run `scripts/release-macos.sh` on a Mac and `scripts/build-windows.ps1 -Sign` on a Windows PC; both write to `build/release/`.
 
 `.github/workflows/release.yml` checks the tag against `productVersion` and the branch it sits on, runs the tests, builds both installers on GitHub's runners (the jobs that build cannot read the signing secrets; the jobs that sign build nothing) and attaches them to a draft release; publish the draft when it looks right. It never replaces the files of a release that is already published. CI (`ci.yml`) runs tests and builds on macOS, Windows and Linux for every push and pull request.
 
-To keep a copy of the installers on a private share, run `scripts/sync-release.sh v1.2.0` with `SUNNEN_INSTALLERS_DIR` set to the folder. It downloads the release's DMG and setup.exe into `<folder>/v1.2.0/` with a `SHA256SUMS` file.
+To keep a copy of the installers on a private share, run `scripts/sync-release.sh v1.2.1` with `SUNNEN_INSTALLERS_DIR` set to the folder. It downloads the release's DMG and setup.exe into `<folder>/v1.2.1/` with a `SHA256SUMS` file.
 
-Signing credentials live in the `release` environment, and the setup is in [docs/RELEASE-SIGNING.md](docs/RELEASE-SIGNING.md). To have the macOS build Developer ID signed and notarised in CI, the environment needs `APPLE_CERTIFICATE` (base64 of the .p12), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_API_ISSUER`, `APPLE_API_KEY` (the key id) and `APPLE_API_KEY_P8` (the contents of the .p8 file). Without them the DMG is ad-hoc signed. To notarise a CI-built DMG from this machine instead, run `scripts/notarize-release.sh v1.2.0`.
+Signing credentials live in the `release` environment, and the setup is in [docs/RELEASE-SIGNING.md](docs/RELEASE-SIGNING.md). To have the macOS build Developer ID signed and notarised in CI, the environment needs `APPLE_CERTIFICATE` (base64 of the .p12), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_API_ISSUER`, `APPLE_API_KEY` (the key id) and `APPLE_API_KEY_P8` (the contents of the .p8 file). Without them the DMG is ad-hoc signed. To notarise a CI-built DMG from this machine instead, run `scripts/notarize-release.sh v1.2.1`.
 
 For Windows signing, add secrets `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET` for a service principal holding the *Artifact Signing Certificate Profile Signer* role, and variables `AZURE_SIGNING_ENDPOINT`, `AZURE_SIGNING_ACCOUNT` and `AZURE_SIGNING_PROFILE`.
 

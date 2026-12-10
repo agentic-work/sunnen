@@ -17,7 +17,7 @@ import (
 var buildStamp = "dev"
 
 const (
-	appVersion    = "1.2.0"
+	appVersion    = "1.2.1"
 	searchLimit   = 8
 	geocodeTimout = 10 * time.Second
 )

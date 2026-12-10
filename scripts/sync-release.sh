@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copy a GitHub release's installers to an archive folder (a NAS share, say).
 #
-#   SUNNEN_INSTALLERS_DIR=/Volumes/share/Software/Sunnen scripts/sync-release.sh v1.2.0
+#   SUNNEN_INSTALLERS_DIR=/Volumes/share/Software/Sunnen scripts/sync-release.sh v1.2.1
 #   scripts/sync-release.sh             # the newest release, draft or not
 #
 # CI cannot reach a private share, so this runs on a machine that has it mounted.

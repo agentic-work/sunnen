@@ -268,7 +268,7 @@ describe('browser fallback: Nominatim', () => {
 
 describe('misc', () => {
   it('AppInfo in browser mode', async () => {
-    expect(await createBackend(noWin).AppInfo()).toEqual({ version: '1.2.0', build: 'browser', imageryProvider: 'gibs', imageryKey: '', geocoderProvider: 'nominatim (browser)', go: 'n/a' });
+    expect(await createBackend(noWin).AppInfo()).toEqual({ version: '1.2.1', build: 'browser', imageryProvider: 'gibs', imageryKey: '', geocoderProvider: 'nominatim (browser)', go: 'n/a' });
   });
 
   it('toError normalizes unknown rejections', () => {

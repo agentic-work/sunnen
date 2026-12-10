@@ -47,8 +47,8 @@ not safe to sign until all three are set:
    any commit.
 
 The workflow adds checks that catch mistakes, not attackers: the tag must
-match `productVersion` in `wails.json`, a release tag (`v1.2.0`) must be on the
-default branch, and a pre-release tag (`v1.2.0-rc.1`) on the default branch or
+match `productVersion` in `wails.json`, a release tag (`v1.2.1`) must be on the
+default branch, and a pre-release tag (`v1.2.1-rc.1`) on the default branch or
 a `release-*` branch.
 
 ### What each job may do

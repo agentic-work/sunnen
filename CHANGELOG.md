@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.2.1
+
+A maintenance release: security fixes and dependency updates. No new features.
+
+### Security
+
+- Built with **Go 1.27.4**, which fixes ten standard-library advisories reachable from the HTTP fetcher.
+- Frontend test environment: **happy-dom 21.0.4** and **ws 8.23.2**, clearing high-severity advisories in
+  happy-dom 21.0.3 and earlier and in ws 8.0.0 to 8.22.2.
+
+### Changed
+
+- The solar library is required at its published **v0.1.0** release instead of a pseudo-version; the in-tree copy
+  in `third_party/solar` is byte-identical to that tag.
+- **Wails 2.17.1** (from 2.16.0): the Go module and the Wails CLI used by CI, the release workflow and the build
+  scripts. Wails now uses `github.com/gabriel-vasile/mimetype` in place of its own fork.
+- **tzf 2.3.0** (from 2.1.2), with the 2026f time-zone data.
+- Frontend: **three** and **@types/three 0.187.0** (from 0.186), **maplibre-gl 6.21.0** (from 6.12.0),
+  **vite 8.4.1** (from 8.3.3), **vitest 5.1.2** (from 5.0.3).
+- End-to-end tests: **@playwright/test 1.65.2** (from 1.63.0).
+- GitHub Actions, still pinned by commit: setup-go 7.1.0, setup-node 7.2.0, upload-artifact 7.0.2,
+  download-artifact 8.0.2.
+
 ## 1.2.0
 
 The first release under the name Sunnen.
