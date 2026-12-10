@@ -3,7 +3,7 @@ module github.com/agentic-work/sunnen
 go 1.27.4
 
 require (
-	github.com/agentic-work/solar v0.0.0-20261206142403-508bb746bb16
+	github.com/agentic-work/solar v0.1.0
 	github.com/ringsaturn/tzf/v2 v2.1.2
 	github.com/wailsapp/wails/v2 v2.16.0
 	github.com/zalando/go-keyring v0.2.8
@@ -42,4 +42,7 @@ require (
 	golang.org/x/text v0.42.0 // indirect
 )
 
+// third_party/solar is byte-identical to solar v0.1.0. The replace keeps the
+// release built and tested (scripts/test.sh) from the reviewed source in this
+// tree, with no module download for the sun maths.
 replace github.com/agentic-work/solar => ./third_party/solar
