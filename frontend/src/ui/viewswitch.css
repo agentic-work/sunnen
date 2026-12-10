@@ -1,0 +1,27 @@
+/* View switcher (Map | Space | Sky | Split) in the top bar. */
+.ge-viewswitch {
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--border);
+}
+.ge-viewswitch button {
+  height: calc(var(--ctl-h) - 2px);
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 12px var(--font);
+  cursor: pointer;
+}
+.ge-viewswitch button:hover { color: var(--text); }
+.ge-viewswitch button.is-active { background: var(--accent); color: #111; }
+
+/* The map's layer panel and attribution only apply to the Map view. */
+#app[data-view='space'] .ge-layers-slot, #app[data-view='sky'] .ge-layers-slot, #app[data-view='split'] .ge-layers-slot,
+#app[data-view='space'] .ge-attrib, #app[data-view='sky'] .ge-attrib, #app[data-view='split'] .ge-attrib { display: none; }
+#app[data-view='sky'] #map, #app[data-view='split'] #map { visibility: hidden; }

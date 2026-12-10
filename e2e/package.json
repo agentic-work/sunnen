@@ -1,0 +1,14 @@
+{
+  "name": "sunnen-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Playwright end-to-end tests that drive the real Sunnen UI against the live Go backend (wails dev).",
+  "scripts": {
+    "test": "playwright test",
+    "test:native": "E2E_NATIVE=1 playwright test",
+    "install-browser": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0"
+  }
+}

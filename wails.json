@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Sunnen",
+  "outputfilename": "Sunnen",
+  "frontend:install": "npm ci",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "AgenticWork LLC"
+  },
+  "info": {
+    "companyName": "AgenticWork LLC",
+    "productName": "Sunnen",
+    "productVersion": "1.2.0",
+    "copyright": "© 2026 AgenticWork LLC",
+    "comments": "Live solar position on a real 3D Earth"
+  }
+}

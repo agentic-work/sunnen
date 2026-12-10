@@ -1,0 +1,17 @@
+{
+	"fixed": {
+		"file_version": "{{.Info.ProductVersion}}"
+	},
+	"info": {
+		"0000": {
+			"ProductVersion": "{{.Info.ProductVersion}}",
+			"CompanyName": "AgenticWork LLC",
+			"FileDescription": "Sunnen - live solar position on a real 3D Earth",
+			"LegalCopyright": "© 2026 AgenticWork LLC",
+			"ProductName": "Sunnen",
+			"Comments": "{{.Info.Comments}}",
+			"InternalName": "Sunnen",
+			"OriginalFilename": "Sunnen.exe"
+		}
+	}
+}

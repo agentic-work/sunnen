@@ -1,0 +1,310 @@
+[
+  {
+    "file": "horizons_denver_weekly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-104.99%2C39.74%2C1.6%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:07:43Z",
+    "bytes": 11664
+  },
+  {
+    "file": "horizons_denver_hourly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-104.99%2C39.74%2C1.6%27\u0026START_TIME=%272026-06-21+00%3A00%27\u0026STEP_SIZE=%271+h%27\u0026STOP_TIME=%272026-06-21+23%3A00%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:07:47Z",
+    "bytes": 9042
+  },
+  {
+    "file": "horizons_denver_weekly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-104.99%2C39.74%2C1.6%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:07:50Z",
+    "bytes": 11903
+  },
+  {
+    "file": "horizons_denver_hourly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-104.99%2C39.74%2C1.6%27\u0026START_TIME=%272026-06-21+00%3A00%27\u0026STEP_SIZE=%271+h%27\u0026STOP_TIME=%272026-06-21+23%3A00%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:07:54Z",
+    "bytes": 9227
+  },
+  {
+    "file": "horizons_london_weekly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-0.1278%2C51.5074%2C0.011%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:07:57Z",
+    "bytes": 11664
+  },
+  {
+    "file": "horizons_london_weekly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-0.1278%2C51.5074%2C0.011%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:00Z",
+    "bytes": 11903
+  },
+  {
+    "file": "horizons_sydney_weekly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27151.2093%2C-33.8688%2C0.003%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:04Z",
+    "bytes": 11664
+  },
+  {
+    "file": "horizons_sydney_hourly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27151.2093%2C-33.8688%2C0.003%27\u0026START_TIME=%272026-12-21+00%3A00%27\u0026STEP_SIZE=%271+h%27\u0026STOP_TIME=%272026-12-21+23%3A00%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:07Z",
+    "bytes": 9042
+  },
+  {
+    "file": "horizons_sydney_weekly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27151.2093%2C-33.8688%2C0.003%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:10Z",
+    "bytes": 11903
+  },
+  {
+    "file": "horizons_sydney_hourly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27151.2093%2C-33.8688%2C0.003%27\u0026START_TIME=%272026-12-21+00%3A00%27\u0026STEP_SIZE=%271+h%27\u0026STOP_TIME=%272026-12-21+23%3A00%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:14Z",
+    "bytes": 9227
+  },
+  {
+    "file": "horizons_tromso_weekly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%2718.9553%2C69.6492%2C0.01%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:17Z",
+    "bytes": 11664
+  },
+  {
+    "file": "horizons_tromso_hourly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%2718.9553%2C69.6492%2C0.01%27\u0026START_TIME=%272026-06-21+00%3A00%27\u0026STEP_SIZE=%271+h%27\u0026STOP_TIME=%272026-06-21+23%3A00%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:20Z",
+    "bytes": 9042
+  },
+  {
+    "file": "horizons_tromso_weekly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%2718.9553%2C69.6492%2C0.01%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:23Z",
+    "bytes": 11903
+  },
+  {
+    "file": "horizons_tromso_hourly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%2718.9553%2C69.6492%2C0.01%27\u0026START_TIME=%272026-06-21+00%3A00%27\u0026STEP_SIZE=%271+h%27\u0026STOP_TIME=%272026-06-21+23%3A00%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:26Z",
+    "bytes": 9227
+  },
+  {
+    "file": "horizons_quito_weekly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-78.4678%2C-0.1807%2C2.85%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:29Z",
+    "bytes": 11664
+  },
+  {
+    "file": "horizons_quito_hourly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-78.4678%2C-0.1807%2C2.85%27\u0026START_TIME=%272026-03-20+00%3A00%27\u0026STEP_SIZE=%271+h%27\u0026STOP_TIME=%272026-03-20+23%3A00%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:32Z",
+    "bytes": 9042
+  },
+  {
+    "file": "horizons_quito_weekly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-78.4678%2C-0.1807%2C2.85%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:36Z",
+    "bytes": 11903
+  },
+  {
+    "file": "horizons_quito_hourly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-78.4678%2C-0.1807%2C2.85%27\u0026START_TIME=%272026-03-20+00%3A00%27\u0026STEP_SIZE=%271+h%27\u0026STOP_TIME=%272026-03-20+23%3A00%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:39Z",
+    "bytes": 9227
+  },
+  {
+    "file": "horizons_anchorage_weekly_airless.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27AIRLESS%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-149.9003%2C61.2181%2C0.03%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:42Z",
+    "bytes": 11664
+  },
+  {
+    "file": "horizons_anchorage_weekly_refracted.txt",
+    "source": "JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?ANG_FORMAT=%27DEG%27\u0026APPARENT=%27REFRACTED%27\u0026CENTER=%27coord%40399%27\u0026COMMAND=%2710%27\u0026COORD_TYPE=%27GEODETIC%27\u0026CSV_FORMAT=%27YES%27\u0026EPHEM_TYPE=%27OBSERVER%27\u0026EXTRA_PREC=%27YES%27\u0026MAKE_EPHEM=%27YES%27\u0026OBJ_DATA=%27NO%27\u0026QUANTITIES=%272%2C4%27\u0026SITE_COORD=%27-149.9003%2C61.2181%2C0.03%27\u0026START_TIME=%272026-01-01+00%3A00%27\u0026STEP_SIZE=%27173+h%27\u0026STOP_TIME=%272026-12-31+23%3A59%27\u0026TIME_DIGITS=%27FRACSEC%27\u0026format=text",
+    "fetchedUTC": "2026-10-05T02:08:45Z",
+    "bytes": 11903
+  },
+  {
+    "file": "usno_denver_2026-03-20.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=39.74%2C-104.99\u0026date=2026-03-20\u0026dst=false\u0026tz=-7",
+    "fetchedUTC": "2026-10-05T02:08:49Z",
+    "bytes": 1262
+  },
+  {
+    "file": "usno_denver_2026-06-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=39.74%2C-104.99\u0026date=2026-06-21\u0026dst=false\u0026tz=-7",
+    "fetchedUTC": "2026-10-05T02:08:52Z",
+    "bytes": 1268
+  },
+  {
+    "file": "usno_denver_2026-09-23.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=39.74%2C-104.99\u0026date=2026-09-23\u0026dst=false\u0026tz=-7",
+    "fetchedUTC": "2026-10-05T02:08:55Z",
+    "bytes": 1266
+  },
+  {
+    "file": "usno_denver_2026-12-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=39.74%2C-104.99\u0026date=2026-12-21\u0026dst=false\u0026tz=-7",
+    "fetchedUTC": "2026-10-05T02:08:58Z",
+    "bytes": 1265
+  },
+  {
+    "file": "usno_london_2026-03-20.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=51.5074%2C-0.1278\u0026date=2026-03-20\u0026dst=false\u0026tz=0",
+    "fetchedUTC": "2026-10-05T02:09:01Z",
+    "bytes": 1263
+  },
+  {
+    "file": "usno_london_2026-06-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=51.5074%2C-0.1278\u0026date=2026-06-21\u0026dst=false\u0026tz=0",
+    "fetchedUTC": "2026-10-05T02:09:05Z",
+    "bytes": 1269
+  },
+  {
+    "file": "usno_london_2026-09-23.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=51.5074%2C-0.1278\u0026date=2026-09-23\u0026dst=false\u0026tz=0",
+    "fetchedUTC": "2026-10-05T02:09:08Z",
+    "bytes": 1267
+  },
+  {
+    "file": "usno_london_2026-12-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=51.5074%2C-0.1278\u0026date=2026-12-21\u0026dst=false\u0026tz=0",
+    "fetchedUTC": "2026-10-05T02:09:11Z",
+    "bytes": 1266
+  },
+  {
+    "file": "usno_sydney_2026-03-20.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=-33.8688%2C151.2093\u0026date=2026-03-20\u0026dst=false\u0026tz=10",
+    "fetchedUTC": "2026-10-05T02:09:14Z",
+    "bytes": 1266
+  },
+  {
+    "file": "usno_sydney_2026-06-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=-33.8688%2C151.2093\u0026date=2026-06-21\u0026dst=false\u0026tz=10",
+    "fetchedUTC": "2026-10-05T02:09:17Z",
+    "bytes": 1272
+  },
+  {
+    "file": "usno_sydney_2026-09-23.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=-33.8688%2C151.2093\u0026date=2026-09-23\u0026dst=false\u0026tz=10",
+    "fetchedUTC": "2026-10-05T02:09:20Z",
+    "bytes": 1270
+  },
+  {
+    "file": "usno_sydney_2026-12-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=-33.8688%2C151.2093\u0026date=2026-12-21\u0026dst=false\u0026tz=10",
+    "fetchedUTC": "2026-10-05T02:09:23Z",
+    "bytes": 1269
+  },
+  {
+    "file": "usno_tromso_2026-03-20.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=69.6492%2C18.9553\u0026date=2026-03-20\u0026dst=false\u0026tz=1",
+    "fetchedUTC": "2026-10-05T02:09:26Z",
+    "bytes": 1263
+  },
+  {
+    "file": "usno_tromso_2026-06-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=69.6492%2C18.9553\u0026date=2026-06-21\u0026dst=false\u0026tz=1",
+    "fetchedUTC": "2026-10-05T02:09:29Z",
+    "bytes": 1241
+  },
+  {
+    "file": "usno_tromso_2026-09-23.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=69.6492%2C18.9553\u0026date=2026-09-23\u0026dst=false\u0026tz=1",
+    "fetchedUTC": "2026-10-05T02:09:33Z",
+    "bytes": 1193
+  },
+  {
+    "file": "usno_tromso_2026-12-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=69.6492%2C18.9553\u0026date=2026-12-21\u0026dst=false\u0026tz=1",
+    "fetchedUTC": "2026-10-05T02:09:36Z",
+    "bytes": 1178
+  },
+  {
+    "file": "usno_quito_2026-03-20.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=-0.1807%2C-78.4678\u0026date=2026-03-20\u0026dst=false\u0026tz=-5",
+    "fetchedUTC": "2026-10-05T02:09:39Z",
+    "bytes": 1265
+  },
+  {
+    "file": "usno_quito_2026-06-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=-0.1807%2C-78.4678\u0026date=2026-06-21\u0026dst=false\u0026tz=-5",
+    "fetchedUTC": "2026-10-05T02:09:42Z",
+    "bytes": 1197
+  },
+  {
+    "file": "usno_quito_2026-09-23.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=-0.1807%2C-78.4678\u0026date=2026-09-23\u0026dst=false\u0026tz=-5",
+    "fetchedUTC": "2026-10-05T02:09:45Z",
+    "bytes": 1269
+  },
+  {
+    "file": "usno_quito_2026-12-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=-0.1807%2C-78.4678\u0026date=2026-12-21\u0026dst=false\u0026tz=-5",
+    "fetchedUTC": "2026-10-05T02:09:48Z",
+    "bytes": 1268
+  },
+  {
+    "file": "usno_anchorage_2026-03-20.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=61.2181%2C-149.9003\u0026date=2026-03-20\u0026dst=false\u0026tz=-9",
+    "fetchedUTC": "2026-10-05T02:09:51Z",
+    "bytes": 1266
+  },
+  {
+    "file": "usno_anchorage_2026-06-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=61.2181%2C-149.9003\u0026date=2026-06-21\u0026dst=false\u0026tz=-9",
+    "fetchedUTC": "2026-10-05T02:09:54Z",
+    "bytes": 1202
+  },
+  {
+    "file": "usno_anchorage_2026-09-23.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=61.2181%2C-149.9003\u0026date=2026-09-23\u0026dst=false\u0026tz=-9",
+    "fetchedUTC": "2026-10-05T02:09:58Z",
+    "bytes": 1270
+  },
+  {
+    "file": "usno_anchorage_2026-12-21.json",
+    "source": "USNO AA rstt/oneday",
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?coords=61.2181%2C-149.9003\u0026date=2026-12-21\u0026dst=false\u0026tz=-9",
+    "fetchedUTC": "2026-10-05T02:10:01Z",
+    "bytes": 1269
+  }
+]

@@ -1,0 +1,224 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: CI only reads the repo. No job here needs a secret, so
+# pull_request runs (including from forks) never see one.
+permissions:
+  contents: read
+
+# A newer push to the same branch or PR cancels the run it supersedes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS test + build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: npm ci
+        working-directory: frontend
+        run: npm ci
+
+      - name: Test (gofmt, vet, go test, tsc, vitest)
+        run: scripts/test.sh
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0
+
+      - name: Wails build
+        run: wails build -clean -platform darwin/universal -trimpath -ldflags "-s -w"
+
+      - name: Check the app is universal (Apple silicon + Intel)
+        run: |
+          archs=$(lipo -archs build/bin/Sunnen.app/Contents/MacOS/Sunnen)
+          echo "architectures: $archs"
+          [[ "$archs" == *arm64* && "$archs" == *x86_64* ]]
+
+      - name: Launch smoke test
+        run: |
+          build/bin/Sunnen.app/Contents/MacOS/Sunnen > launch.log 2>&1 &
+          pid=$!
+          sleep 20
+          if ! kill -0 "$pid" 2>/dev/null; then echo "Sunnen exited during startup"; cat launch.log; exit 1; fi
+          kill "$pid"
+          echo "Sunnen stayed up for 20 s"
+
+      - name: Zip .app
+        run: ditto -c -k --sequesterRsrc --keepParent build/bin/Sunnen.app Sunnen-macos.zip
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Sunnen-macos
+          path: Sunnen-macos.zip
+          if-no-files-found: error
+
+  macos-intel-launch:
+    name: macOS Intel launch (universal app)
+    needs: macos
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: Sunnen-macos
+      - name: Launch the Intel slice
+        run: |
+          ditto -x -k Sunnen-macos.zip .
+          echo "machine: $(uname -m)"
+          Sunnen.app/Contents/MacOS/Sunnen > launch.log 2>&1 &
+          pid=$!
+          sleep 20
+          if ! kill -0 "$pid" 2>/dev/null; then echo "Sunnen exited during startup"; cat launch.log; exit 1; fi
+          kill "$pid"
+          echo "Sunnen (x86_64) stayed up for 20 s"
+
+  linux-tests:
+    name: Linux tests (Go + vitest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # main.go embeds all:frontend/dist; the tracked frontend/dist/.gitkeep satisfies it, so no build needed.
+      - name: npm ci
+        working-directory: frontend
+        run: npm ci
+
+      # Unit tests do not need GTK/WebKit: Wails only links internal/frontend/desktop/linux
+      # (cgo, gtk+-3.0/webkit2gtk) under the production/dev build tags used by `wails build`.
+      - name: go test
+        run: go test ./... -count=1
+
+      - name: vitest
+        working-directory: frontend
+        run: npx vitest run
+
+  # Fails on any known Go vulnerability and any moderate-or-worse npm advisory.
+  audit:
+    name: Audit dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: govulncheck
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+          govulncheck ./...
+      - name: npm audit
+        working-directory: frontend
+        run: npm audit --audit-level=moderate
+
+  windows-build:
+    name: Windows installer build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install Wails CLI and NSIS
+        shell: pwsh
+        run: |
+          go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0
+          # The same NSIS version as the release workflow (NSIS_VERSION there).
+          choco install nsis --version=3.13.0 -y --no-progress --allow-downgrade
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "C:\Program Files (x86)\NSIS" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Wails build (NSIS installer)
+        run: wails build -clean -platform windows/amd64 -nsis -trimpath -ldflags "-s -w"
+      - name: Launch smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath build/bin/Sunnen.exe -PassThru
+          Start-Sleep -Seconds 20
+          if ($p.HasExited) { Write-Error "Sunnen exited during startup (code $($p.ExitCode))"; exit 1 }
+          Stop-Process -Id $p.Id -Force
+          Write-Output "Sunnen stayed up for 20 s"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Sunnen-windows
+          path: build/bin/*-installer.exe
+          if-no-files-found: error
+
+  linux-build:
+    name: Linux build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: System libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgtk-3-dev libwebkit2gtk-4.1-dev
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0
+      - name: Wails build
+        run: wails build -clean -platform linux/amd64 -tags webkit2_41 -trimpath -ldflags "-s -w"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Sunnen-linux
+          path: build/bin/Sunnen
+          if-no-files-found: error
+      - name: Build and try the sun command
+        run: |
+          go build -trimpath -o sun ./cmd/sun
+          ./sun version
+          ./sun day --lat 39.74 --lon -104.99 --date 2026-06-21 --tz America/Denver
+          ./sun year --lat -33.45 --lon -70.67 --year 2026 --tz America/Santiago --format csv | wc -l
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: sun-linux
+          path: sun
+          if-no-files-found: error

@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "municipality.1146574",
+      "text": "Denver",
+      "place_name": "Denver, Colorado, United States",
+      "place_type": ["municipality"],
+      "place_type_name": ["town"],
+      "relevance": 1,
+      "center": [-104.984862, 39.7392364],
+      "bbox": [-105.1098845, 39.6143008, -104.5996997, 39.9142087],
+      "geometry": {"type": "Point", "coordinates": [-104.984862, 39.7392364]},
+      "properties": {"ref": "osm:r1411339", "country_code": "us", "kind": "admin_area", "place_type_name": ["town"]},
+      "context": [
+        {"id": "county.1035", "text": "Denver County", "ref": "osm:r1411339", "country_code": "us"},
+        {"id": "region.2052", "text": "Colorado", "ref": "osm:r161961", "country_code": "us"},
+        {"id": "country.5", "text": "United States", "ref": "osm:r148838", "country_code": "us"}
+      ]
+    },
+    {
+      "type": "Feature",
+      "id": "municipality.887",
+      "text": "Denver",
+      "place_name": "Denver, Iowa, United States",
+      "place_type": ["municipality"],
+      "relevance": 0.9,
+      "center": [-92.3372158, 42.6713752],
+      "bbox": [-92.3471364, 42.6567999, -92.317541, 42.6803073],
+      "geometry": {"type": "Point", "coordinates": [-92.3372158, 42.6713752]},
+      "properties": {"country_code": "us"},
+      "context": [
+        {"id": "region.2071", "text": "Iowa", "country_code": "us"},
+        {"id": "country.5", "text": "United States", "country_code": "us"}
+      ]
+    }
+  ],
+  "query": ["denver"],
+  "attribution": "<a href=\"https://www.maptiler.com/copyright/\" target=\"_blank\">&copy; MapTiler</a> <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap contributors</a>"
+}

@@ -1,0 +1,184 @@
+.ge-time {
+  --ge-time-thumb: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 14px 6px;
+  color: var(--text, #e8edf5);
+  background: var(--panel, rgba(16, 20, 28, 0.82));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius, 14px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  font: 13px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  user-select: none;
+}
+.ge-time *, .ge-time *::before, .ge-time *::after { box-sizing: border-box; }
+
+.ge-time-top {
+  display: flex;
+  align-items: center;
+  gap: 14px 18px;
+  flex-wrap: wrap;
+}
+
+/* readout */
+.ge-time-readout { display: flex; flex-direction: column; min-width: 180px; }
+.ge-time-main { display: flex; align-items: baseline; gap: 8px; }
+.ge-time-clock {
+  font: 600 26px/1.05 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.ge-time-zone {
+  font-size: 12px; font-weight: 600; color: var(--accent, #ffb020);
+  letter-spacing: 0.04em;
+}
+.ge-time-sub {
+  display: flex; gap: 6px; color: var(--muted, #8b96a8); font-size: 12px;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ge-time-utc { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+
+/* controls */
+.ge-time-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 1 auto; }
+.ge-time-steps { display: inline-flex; gap: 2px; }
+.ge-time-seasons { display: inline-flex; gap: 2px; flex-wrap: wrap; }
+.ge-time-datebox { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+
+.ge-time-btn,
+.ge-time-speed,
+.ge-time-dateinput {
+  height: 30px;
+  padding: 0 10px;
+  color: var(--text, #e8edf5);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.ge-time-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.ge-time-btn:hover, .ge-time-speed:hover, .ge-time-dateinput:hover { background: rgba(255, 255, 255, 0.1); }
+.ge-time-btn:focus-visible, .ge-time-speed:focus-visible, .ge-time-dateinput:focus-visible, .ge-time-slider:focus-visible {
+  outline: 2px solid var(--accent, #ffb020); outline-offset: 1px;
+}
+.ge-time-speed option { background: #141a24; color: var(--text, #e8edf5); }
+.ge-time-dateinput { color-scheme: dark; padding: 0 8px; }
+.ge-time-steps .ge-time-btn, .ge-time-seasons .ge-time-btn { padding: 0 8px; color: var(--muted, #8b96a8); }
+.ge-time-steps .ge-time-btn:hover, .ge-time-seasons .ge-time-btn:hover { color: var(--text, #e8edf5); }
+
+.ge-time-play {
+  width: 36px; padding: 0;
+  color: #10141c; background: var(--accent, #ffb020); border-color: transparent;
+}
+.ge-time-play:hover { background: var(--accent, #ffb020); filter: brightness(1.1); }
+
+.ge-time-live { font-weight: 700; letter-spacing: 0.08em; color: var(--muted, #8b96a8); }
+.ge-time-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: currentColor; opacity: 0.6;
+}
+.ge-time-live.is-active {
+  color: var(--live, #ff4d4f);
+  border-color: rgba(255, 77, 79, 0.45);
+  background: rgba(255, 77, 79, 0.1);
+}
+.ge-time-live.is-active .ge-time-dot {
+  opacity: 1;
+  background: var(--live, #ff4d4f);
+  animation: ge-time-pulse 1.6s ease-out infinite;
+}
+@keyframes ge-time-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(255, 77, 79, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .ge-time-live.is-active .ge-time-dot { animation: none; } }
+
+/* track */
+.ge-time-track { position: relative; height: 40px; }
+.ge-time-rail, .ge-time-ticks {
+  position: absolute;
+  left: calc(var(--ge-time-thumb) / 2);
+  right: calc(var(--ge-time-thumb) / 2);
+}
+.ge-time-rail { top: 4px; height: 14px; }
+.ge-time-grad {
+  position: absolute; inset: 0;
+  border-radius: 7px;
+  background-color: #0b1526;
+  background-image: linear-gradient(90deg, #0b1526, #3b4a7a 30%, #e9a645 50%, #3b4a7a 70%, #0b1526);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  opacity: 0.95;
+}
+.ge-time-mark {
+  position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px;
+  border-radius: 1px; pointer-events: none;
+}
+.ge-time-mark--rise { background: #ffd27a; box-shadow: 0 0 6px rgba(255, 210, 122, 0.8); }
+.ge-time-mark--set { background: #ff8a5c; box-shadow: 0 0 6px rgba(255, 138, 92, 0.8); }
+
+.ge-time-ticks { top: 22px; height: 16px; pointer-events: none; }
+.ge-time-tick {
+  position: absolute; top: 0; transform: translateX(-50%);
+  padding-top: 5px; font-size: 10px; color: var(--muted, #8b96a8);
+  font-variant-numeric: tabular-nums;
+}
+.ge-time-tick::before {
+  content: ''; position: absolute; top: 0; left: 50%; width: 1px; height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.ge-time-tick--minor::before { height: 2px; background: rgba(255, 255, 255, 0.18); }
+
+.ge-time-slider {
+  position: absolute; left: 0; right: 0; top: 0;
+  width: 100%; height: 22px; margin: 0;
+  background: transparent;
+  -webkit-appearance: none; appearance: none;
+  cursor: pointer;
+}
+.ge-time-slider::-webkit-slider-runnable-track { height: 22px; background: transparent; }
+.ge-time-slider::-moz-range-track { height: 22px; background: transparent; }
+.ge-time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: var(--ge-time-thumb); height: 22px; margin-top: 0;
+  border-radius: 4px;
+  background: #fff;
+  border: 2px solid var(--accent, #ffb020);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.ge-time-slider::-moz-range-thumb {
+  width: var(--ge-time-thumb); height: 22px;
+  border-radius: 4px;
+  background: #fff;
+  border: 2px solid var(--accent, #ffb020);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.ge-time.is-live .ge-time-slider::-webkit-slider-thumb { border-color: var(--live, #ff4d4f); }
+.ge-time.is-live .ge-time-slider::-moz-range-thumb { border-color: var(--live, #ff4d4f); }
+
+@media (max-width: 720px) {
+  .ge-time-clock { font-size: 22px; }
+  .ge-time-datebox { margin-left: 0; }
+}
+
+/* A small window: tighter rows, so the map keeps most of the height. */
+@media (max-width: 1280px), (max-height: 820px) {
+  .ge-time { gap: 6px; padding: 6px 10px 2px; }
+  .ge-time-top { gap: 6px 10px; }
+  .ge-time-readout { min-width: 150px; }
+  .ge-time-clock { font-size: 20px; }
+  .ge-time-sub { font-size: 11px; }
+  .ge-time-btn, .ge-time-speed, .ge-time-dateinput { height: 26px; padding: 0 8px; }
+  .ge-time-steps .ge-time-btn, .ge-time-seasons .ge-time-btn { padding: 0 6px; }
+  .ge-time-play { width: 32px; padding: 0; }
+  .ge-time-controls { gap: 6px; }
+  .ge-time-track { height: 36px; }
+}

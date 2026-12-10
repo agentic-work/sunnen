@@ -1,0 +1,124 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generated": 1796656765000,
+  "title": "USGS Magnitude 4.5+ Earthquakes, Past Day",
+  "count": 6
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 5.2,
+    "place": "57 km NW of Baa, Indonesia",
+    "time": 1796578437347,
+    "tsunami": 0,
+    "type": "earthquake"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.7149,
+     -10.3308,
+     55.58
+    ]
+   },
+   "id": "us6000ug4r"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 5,
+    "place": "133 km ENE of Diego de Almagro, Chile",
+    "time": 1796649134683,
+    "tsunami": 0,
+    "type": "earthquake"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.8516,
+     -25.8565,
+     106.647
+    ]
+   },
+   "id": "us6000ug9m"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 5,
+    "place": "6 km WNW of Santa Ana Huista, Guatemala",
+    "time": 1796605725021,
+    "tsunami": 0,
+    "type": "earthquake"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -91.8821,
+     15.697,
+     222.646
+    ]
+   },
+   "id": "us6000ug75"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.5,
+    "place": "130 km NNE of Caluula, Somalia",
+    "time": 1796653016916,
+    "tsunami": 0,
+    "type": "earthquake"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     51.0993,
+     13.0959,
+     10
+    ]
+   },
+   "id": "us6000ugd1"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.6,
+    "place": "2 km ESE of Tarragona, Philippines",
+    "time": 1796646151600,
+    "tsunami": 0,
+    "type": "earthquake"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     126.4695,
+     7.0431,
+     146.96
+    ]
+   },
+   "id": "us6000ug9i"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.8,
+    "place": "100 km ESE of Madang, Papua New Guinea",
+    "time": 1796645649363,
+    "tsunami": 0,
+    "type": "earthquake"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.5922,
+     -5.6296,
+     104.28
+    ]
+   },
+   "id": "us6000ug9g"
+  }
+ ]
+}

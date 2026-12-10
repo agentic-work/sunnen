@@ -1,0 +1,563 @@
+name: Release
+
+# Push a tag like v1.2.0 to build the installers and attach them to a draft
+# GitHub Release. Review the draft, then publish it.
+#
+# Trust boundaries:
+#   - Only tag pushes trigger this workflow; never pull_request(_target).
+#   - Every job reads the repo with a read-only token, except `publish`,
+#     which alone gets contents: write to create the draft and upload assets.
+#   - Code that comes from outside (npm packages, the Go module graph, the
+#     Wails CLI, NSIS) runs only in the build-* and package-* jobs. Those have
+#     no environment, so they cannot read a signing secret.
+#   - The signing credentials are secrets/vars of the `release` environment.
+#     Only the sign-* jobs name it. They build nothing: they download a file,
+#     install the one pinned signing tool, sign, verify and sign out.
+#   - This file runs from the tagged commit, so nothing written here can stop
+#     a commit that rewrites it. What gates the secrets is set in the
+#     repository settings: a required reviewer on the `release` environment
+#     and a ruleset on who may create v* tags (docs/RELEASE-SIGNING.md). The
+#     checks in `verify` only catch mistakes.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-*"
+
+permissions:
+  contents: read
+
+# Never cancel a release half-way; a re-pushed tag queues behind it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # NSIS builds the installer program itself, so its version is fixed here and
+  # checked after the install.
+  NSIS_VERSION: "3.13.0"
+
+jobs:
+  verify:
+    name: Check tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the branch check below needs history
+      # v1.2.0 is a release; v1.2.0-rc.1 (anything after a dash) is a pre-release of it.
+      - name: Tag must match the app version
+        run: |
+          version=$(grep -m1 '"productVersion"' wails.json | sed -E 's/.*"([0-9][^"]*)".*/\1/')
+          case "$GITHUB_REF_NAME" in
+            "v$version"|"v$version"-*) echo "tag $GITHUB_REF_NAME matches productVersion $version" ;;
+            *) echo "tag $GITHUB_REF_NAME does not match productVersion $version in wails.json"; exit 1 ;;
+          esac
+      # A release is cut from the default branch; a pre-release may also come
+      # from a release-* branch. This stops a tag on a stray commit by mistake.
+      # It is not a security control (see the header).
+      - name: Tagged commit must be on a release branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          on=$(git branch -r --contains "$GITHUB_SHA" --format='%(refname:short)')
+          echo "branches holding $GITHUB_SHA:"; echo "$on"
+          if grep -qxF "origin/$DEFAULT_BRANCH" <<<"$on"; then exit 0; fi
+          case "$GITHUB_REF_NAME" in
+            *-*) if grep -qE '^origin/release-' <<<"$on"; then exit 0; fi ;;
+          esac
+          echo "$GITHUB_REF_NAME is not on $DEFAULT_BRANCH (pre-releases: or a release-* branch)"; exit 1
+
+  test:
+    name: Tests
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: go test ./... -count=1
+      - run: npx tsc --noEmit && npx vitest run
+        working-directory: frontend
+
+  # ---------------------------------------------------------------- Windows
+  # build-windows -> sign-exe -> package-windows -> sign-windows
+  #
+  # Sign the program people actually run first, then build the installer
+  # around the signed Sunnen.exe, then sign the installer. Signing only the
+  # installer would leave the installed app unsigned.
+
+  build-windows:
+    name: Windows build (no secrets)
+    needs: [verify, test]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0
+      - name: Install NSIS (pinned)
+        shell: pwsh
+        run: |
+          choco install nsis "--version=$env:NSIS_VERSION" -y --no-progress --allow-downgrade
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "C:\Program Files (x86)\NSIS" | Out-File -FilePath $env:GITHUB_PATH -Append
+          $got = & "C:\Program Files (x86)\NSIS\makensis.exe" -VERSION
+          $want = "v" + ($env:NSIS_VERSION -replace '\.0$', '')
+          if ($got -ne $want) { throw "makensis is $got, expected $want" }
+      # -nsis also renders build/windows/installer/wails_tools.nsh from
+      # wails.json and fetches the WebView2 bootstrapper the installer carries.
+      - name: Build Sunnen.exe and render the installer script
+        shell: pwsh
+        run: |
+          wails build -clean -platform windows/amd64 -nsis -trimpath -ldflags "-s -w"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (Select-String -Path build/windows/installer/wails_tools.nsh -Pattern '{{' -SimpleMatch -Quiet) { throw "wails_tools.nsh was not rendered by wails build" }
+          Remove-Item build/bin/*-installer.exe # rebuilt around the signed exe in package-windows
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: windows-unsigned
+          # Stored relative to build/, the nearest folder that holds all three.
+          path: |
+            build/bin/Sunnen.exe
+            build/windows/icon.ico
+            build/windows/installer/
+          if-no-files-found: error
+          retention-days: 1
+
+  sign-exe:
+    name: Sign Sunnen.exe
+    needs: build-windows
+    runs-on: windows-latest
+    environment: release
+    outputs:
+      signed: ${{ steps.cfg.outputs.sign }}
+    steps:
+      # Only the script that checks a signature; no project code runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: repo
+          sparse-checkout: scripts/verify-windows-signature.ps1
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: windows-unsigned
+          path: build
+      # A release (a tag with no dash) is never shipped unsigned. A pre-release
+      # may be, and its file name will say so.
+      - name: Is signing set up?
+        id: cfg
+        shell: pwsh
+        env:
+          HAS_SECRET: ${{ secrets.AZURE_CLIENT_SECRET != '' }}
+          SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+        run: |
+          $sign = ($env:HAS_SECRET -eq 'true') -and [bool]$env:SIGNING_PROFILE
+          if (-not $sign -and $env:GITHUB_REF_NAME -notmatch '-') {
+            throw "the release environment has no Azure signing secret or no AZURE_SIGNING_PROFILE: refusing to build an unsigned release"
+          }
+          if (-not $sign) { "No Azure signing secrets: this pre-release will be UNSIGNED" }
+          "sign=$("$sign".ToLower())" >> $env:GITHUB_OUTPUT
+      - name: Install the Windows signing tool (pinned)
+        if: steps.cfg.outputs.sign == 'true'
+        shell: pwsh
+        run: cargo install artifact-signing-cli --version 0.11.0 --locked
+      - name: Sign Sunnen.exe
+        if: steps.cfg.outputs.sign == 'true'
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+        run: |
+          artifact-signing-cli -e $env:SIGNING_ENDPOINT -a $env:SIGNING_ACCOUNT -c $env:SIGNING_PROFILE -d "Sunnen" build/bin/Sunnen.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      # The signing tool signs in with `az login`; do not leave that session behind.
+      - name: Sign out of Azure
+        if: always()
+        shell: pwsh
+        run: |
+          az logout 2>$null
+          az account clear 2>$null
+          exit 0
+      # Proof, not trust: the file must verify, chain to a trusted root (/pa),
+      # be issued to the expected name and carry a timestamp.
+      - name: Verify the signature
+        if: steps.cfg.outputs.sign == 'true'
+        shell: pwsh
+        env:
+          SIGNER_NAME: ${{ vars.WINDOWS_SIGNER_NAME }}
+        run: |
+          if (-not $env:SIGNER_NAME) { throw "set the WINDOWS_SIGNER_NAME variable in the release environment" }
+          . repo/scripts/verify-windows-signature.ps1
+          Test-WindowsSignature -Path build/bin/Sunnen.exe -SignerName $env:SIGNER_NAME
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: windows-exe
+          path: build/bin/Sunnen.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  package-windows:
+    name: Windows installer (no secrets)
+    needs: sign-exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: windows-unsigned
+          path: build
+      - name: Drop the unsigned exe
+        shell: pwsh
+        run: Remove-Item build/bin/Sunnen.exe
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: windows-exe
+          path: build/bin
+      - name: Install NSIS (pinned)
+        shell: pwsh
+        run: |
+          choco install nsis "--version=$env:NSIS_VERSION" -y --no-progress --allow-downgrade
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $got = & "C:\Program Files (x86)\NSIS\makensis.exe" -VERSION
+          $want = "v" + ($env:NSIS_VERSION -replace '\.0$', '')
+          if ($got -ne $want) { throw "makensis is $got, expected $want" }
+      - name: Build the installer around the exe from sign-exe
+        shell: pwsh
+        working-directory: build/windows/installer
+        run: |
+          if (Select-String -Path wails_tools.nsh -Pattern '{{' -SimpleMatch -Quiet) { throw "wails_tools.nsh was not rendered by wails build" }
+          # Quoted: unquoted, PowerShell splits -DNAME=value at the '=' and makensis reads the value as its script.
+          & "C:\Program Files (x86)\NSIS\makensis.exe" "-DARG_WAILS_AMD64_BINARY=..\..\bin\Sunnen.exe" project.nsi
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: windows-installer
+          path: build/bin/
+          if-no-files-found: error
+          retention-days: 1
+
+  sign-windows:
+    name: Sign the Windows installer
+    needs: [sign-exe, package-windows]
+    runs-on: windows-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: repo
+          sparse-checkout: scripts/verify-windows-signature.ps1
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: windows-installer
+          path: build/bin
+      - name: Install the Windows signing tool (pinned)
+        if: needs.sign-exe.outputs.signed == 'true'
+        shell: pwsh
+        run: cargo install artifact-signing-cli --version 0.11.0 --locked
+      - name: Sign the installer
+        if: needs.sign-exe.outputs.signed == 'true'
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+        run: |
+          $installer = (Get-ChildItem build/bin/*-installer.exe).FullName
+          artifact-signing-cli -e $env:SIGNING_ENDPOINT -a $env:SIGNING_ACCOUNT -c $env:SIGNING_PROFILE -d "Sunnen" $installer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Sign out of Azure
+        if: always()
+        shell: pwsh
+        run: |
+          az logout 2>$null
+          az account clear 2>$null
+          exit 0
+      # Both files, again: the exe as it came back from the unprivileged
+      # packaging job, and the installer.
+      - name: Verify the Windows signatures
+        if: needs.sign-exe.outputs.signed == 'true'
+        shell: pwsh
+        env:
+          SIGNER_NAME: ${{ vars.WINDOWS_SIGNER_NAME }}
+        run: |
+          if (-not $env:SIGNER_NAME) { throw "set the WINDOWS_SIGNER_NAME variable in the release environment" }
+          . repo/scripts/verify-windows-signature.ps1
+          Test-WindowsSignature -Path build/bin/Sunnen.exe, (Get-ChildItem build/bin/*-installer.exe).FullName -SignerName $env:SIGNER_NAME
+      # The name states what the file is, decided by looking at the file and
+      # not by which secrets were set: an installer that does not verify is
+      # called UNSIGNED.
+      - name: Collect the installer
+        shell: pwsh
+        run: |
+          $v = $env:GITHUB_REF_NAME -replace '^v', ''
+          $installer = (Get-ChildItem build/bin/*-installer.exe).FullName
+          $signtool = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1).FullName
+          & $signtool verify /pa $installer 2>&1 | Out-Null
+          $signed = ($LASTEXITCODE -eq 0)
+          if (-not $signed -and $env:GITHUB_REF_NAME -notmatch '-') { throw "the installer of a release does not verify as signed" }
+          $name = if ($signed) { "Sunnen-$v-windows-x64-setup.exe" } else { "Sunnen-$v-windows-x64-setup-UNSIGNED.exe" }
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item $installer "out/$name"
+          "collected $name"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release-Windows
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+
+  # ------------------------------------------------------------------ macOS
+  # build-macos -> sign-macos
+  #
+  # One DMG that runs on both Apple silicon and Intel Macs. With the Apple
+  # secrets set it is Developer ID signed and notarised; without them it is
+  # ad-hoc signed, and people must right-click > Open the first time.
+
+  build-macos:
+    name: macOS build (no secrets)
+    needs: [verify, test]
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0
+      - name: Build the macOS app
+        run: wails build -clean -platform darwin/universal -trimpath -ldflags "-s -w"
+      # A tar file keeps the bundle's modes and symlinks, which an artifact alone does not.
+      - name: Pack the app
+        run: |
+          set -euo pipefail
+          xattr -cr build/bin/Sunnen.app
+          tar -cf "$RUNNER_TEMP/Sunnen.app.tar" -C build/bin Sunnen.app
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: macos-unsigned
+          path: ${{ runner.temp }}/Sunnen.app.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  sign-macos:
+    name: Sign and package the macOS disk image
+    needs: build-macos
+    runs-on: macos-latest
+    environment: release
+    steps:
+      # Only the entitlements file; no project code runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: repo
+          sparse-checkout: build/darwin/entitlements.plist
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: macos-unsigned
+          path: ${{ runner.temp }}/in
+      - name: Sign and package the macOS disk image
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/bin out
+          tar -xf "$RUNNER_TEMP/in/Sunnen.app.tar" -C build/bin
+          APP=build/bin/Sunnen.app
+          ENTITLEMENTS=repo/build/darwin/entitlements.plist
+          VERSION="${GITHUB_REF_NAME#v}"
+          # A build nobody's Gatekeeper will accept must say so in its name.
+          if [ -n "$APPLE_CERTIFICATE" ] && [ -n "$APPLE_API_KEY_P8" ]; then
+            DMG="out/Sunnen-$VERSION-macos-universal.dmg"
+          else
+            DMG="out/Sunnen-$VERSION-macos-universal-NOT-NOTARIZED.dmg"
+          fi
+          xattr -cr "$APP"
+
+          # Every Mach-O file in the bundle must carry both architectures.
+          while IFS= read -r f; do
+            archs=$(lipo -archs "$f")
+            echo "$f: $archs"
+            [[ "$archs" == *arm64* && "$archs" == *x86_64* ]] || { echo "$f is not universal"; exit 1; }
+          done < <(find "$APP" -type f -exec sh -c 'file -b "$1" | grep -q Mach-O' _ {} \; -print)
+
+          if [ -z "$APPLE_CERTIFICATE" ]; then
+            echo "No Apple secrets: ad-hoc signing"
+            codesign --force --deep --sign - "$APP"
+          else
+            echo "Developer ID signing is on"
+            kc="$RUNNER_TEMP/signing.keychain-db"; pw=$(openssl rand -hex 16)
+            # A throwaway keychain with a random password, on a runner that is
+            # discarded after the job and runs nothing but this job.
+            security create-keychain -p "$pw" "$kc"
+            security set-keychain-settings -lut 900 "$kc"
+            security unlock-keychain -p "$pw" "$kc"
+            printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+            security import "$RUNNER_TEMP/cert.p12" -k "$kc" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+            security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pw" "$kc" >/dev/null
+            # shellcheck disable=SC2046 # word-split the existing keychain list on purpose
+            security list-keychains -d user -s "$kc" $(security list-keychains -d user | tr -d '"')
+            rm -f "$RUNNER_TEMP/cert.p12"
+
+            sign() { codesign --force --sign "$APPLE_SIGNING_IDENTITY" --keychain "$kc" --options runtime --timestamp --entitlements "$ENTITLEMENTS" "$@"; }
+            sign "$APP/Contents/MacOS/Sunnen"
+            sign "$APP"
+            codesign --verify --deep --strict --verbose=2 "$APP"
+            details=$(codesign -dvv "$APP" 2>&1)
+            grep -E "Timestamp|flags=" <<<"$details"
+            grep -q "^Authority=Developer ID Application: " <<<"$details" || { echo "not signed with a Developer ID"; exit 1; }
+            # When the secret is the full identity string, the signer must be exactly it.
+            case "$APPLE_SIGNING_IDENTITY" in
+              "Developer ID Application: "*) grep -qxF "Authority=$APPLE_SIGNING_IDENTITY" <<<"$details" || { echo "not signed by the expected identity"; exit 1; } ;;
+            esac
+            grep -q "flags=.*runtime" <<<"$details" || { echo "hardened runtime is off"; exit 1; }
+          fi
+
+          if [ -n "$APPLE_CERTIFICATE" ] && [ -n "$APPLE_API_KEY_P8" ]; then
+            key="$RUNNER_TEMP/AuthKey.p8"
+            printf '%s' "$APPLE_API_KEY_P8" > "$key"
+            # On rejection, print Apple's reasons (usually an unsigned nested binary
+            # or a missing hardened runtime) before failing.
+            notarize() {
+              xcrun notarytool submit "$1" --key "$key" --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" --wait | tee "$RUNNER_TEMP/notary.log"
+              if ! grep -q "status: Accepted" "$RUNNER_TEMP/notary.log"; then
+                id=$(awk '/^ *id:/ {print $2; exit}' "$RUNNER_TEMP/notary.log")
+                [ -n "$id" ] && xcrun notarytool log "$id" --key "$key" --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" || true
+                return 1
+              fi
+            }
+            ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/Sunnen-notarize.zip"
+            notarize "$RUNNER_TEMP/Sunnen-notarize.zip"
+            xcrun stapler staple "$APP"
+          elif [ -n "$APPLE_CERTIFICATE" ]; then
+            echo "no notary key: the app is signed but not notarised"
+          fi
+
+          stage="$RUNNER_TEMP/dmg"; rm -rf "$stage"; mkdir -p "$stage"
+          ditto "$APP" "$stage/Sunnen.app"
+          ln -s /Applications "$stage/Applications"
+          hdiutil create -volname "Sunnen" -srcfolder "$stage" -ov -format UDZO "$DMG" >/dev/null
+          if [ -n "$APPLE_CERTIFICATE" ]; then
+            codesign --force --sign "$APPLE_SIGNING_IDENTITY" --keychain "$kc" --timestamp "$DMG"
+            if [ -n "$APPLE_API_KEY_P8" ]; then notarize "$DMG"; xcrun stapler staple "$DMG"; fi
+          fi
+          hdiutil verify "$DMG" >/dev/null
+
+          # What Gatekeeper will say. With the notary key, both the app and the
+          # disk image must be "Notarized Developer ID"; without it, "rejected"
+          # is expected and reported only.
+          if [ -n "$APPLE_CERTIFICATE" ] && [ -n "$APPLE_API_KEY_P8" ]; then
+            spctl -a -vvv -t exec "$APP" 2>&1 | tee "$RUNNER_TEMP/spctl-app.log"
+            spctl -a -vvv -t open --context context:primary-signature "$DMG" 2>&1 | tee "$RUNNER_TEMP/spctl-dmg.log"
+            grep -q "source=Notarized Developer ID" "$RUNNER_TEMP/spctl-app.log" || { echo "the app is not accepted as notarised"; exit 1; }
+            grep -q "source=Notarized Developer ID" "$RUNNER_TEMP/spctl-dmg.log" || { echo "the disk image is not accepted as notarised"; exit 1; }
+            xcrun stapler validate "$APP"
+            xcrun stapler validate "$DMG"
+          else
+            spctl -a -vvv -t exec "$APP" 2>&1 || true
+          fi
+
+      - name: Remove the signing keychain and key file
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/cert.p12"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release-macOS
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+
+  # The only job with a write token. It runs no project code: it downloads the
+  # signed installers and attaches them to a draft release.
+  publish:
+    name: Attach to draft release
+    needs: [sign-windows, sign-macos]
+    # If one platform fails, still attach the installer of the other.
+    if: ${{ !cancelled() && (needs.sign-windows.result == 'success' || needs.sign-macos.result == 'success') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: release-*
+          path: out
+          merge-multiple: true
+
+      - name: Create the draft and upload the installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          ls -l out
+          # A published release is what people have already downloaded: its
+          # files are never replaced. Only a draft is filled in or refreshed.
+          if state=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [ "$state" != "true" ]; then
+              echo "release $GITHUB_REF_NAME is already published: refusing to replace its files."
+              echo "Cut a new version, or delete the release by hand first if that is really meant."
+              exit 1
+            fi
+            echo "draft release $GITHUB_REF_NAME exists: refreshing its files"
+          else
+            flags=(--draft --verify-tag --title "Sunnen ${GITHUB_REF_NAME#v}" --generate-notes)
+            case "$GITHUB_REF_NAME" in *-*) flags+=(--prerelease) ;; esac
+            notes=""
+            if ls out/*NOT-NOTARIZED* >/dev/null 2>&1; then
+              notes+="**The macOS disk image is signed but NOT notarised.** Gatekeeper on other Macs will refuse it. Do not distribute it."$'\n\n'
+            fi
+            if ls out/*UNSIGNED* >/dev/null 2>&1; then
+              notes+="**The Windows installer is NOT signed.** Windows will warn about an unknown publisher. Do not distribute it."$'\n\n'
+            fi
+            gh release create "$GITHUB_REF_NAME" "${flags[@]}" --notes "$notes"
+          fi
+          # Checked again right before the upload: --clobber must only ever touch a draft.
+          [ "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = "true" ] || { echo "release is not a draft: not uploading"; exit 1; }
+          gh release upload "$GITHUB_REF_NAME" out/* --clobber

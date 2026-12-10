@@ -1,0 +1,82 @@
+.ge-info {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 12px 14px;
+  background: var(--panel, rgba(16, 20, 28, 0.82));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius, 12px);
+  color: var(--text, #e8edf5);
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  scrollbar-width: thin;
+}
+.ge-info * { box-sizing: border-box; }
+
+.ge-info-header { margin-bottom: 10px; }
+.ge-info-location { display: flex; flex-direction: column; gap: 2px; }
+.ge-info-locname { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ge-info-coords, .ge-info-tz { color: var(--muted, #8b96a8); font-size: 11.5px; }
+
+.ge-info-label {
+  color: var(--muted, #8b96a8);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Hero */
+.ge-info-hero { display: flex; gap: 12px; align-items: center; padding: 8px 0 10px; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)); }
+.ge-info-dial { flex: 0 0 96px; width: 96px; height: 96px; }
+.ge-info-dial-ring { fill: rgba(255, 255, 255, 0.03); stroke: rgba(255, 255, 255, 0.18); stroke-width: 1.2; }
+.ge-info-dial-tick { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
+.ge-info-dial-label { fill: var(--muted, #8b96a8); font-size: 9px; font-weight: 600; font-family: inherit; }
+.ge-info-dial-needle { stroke: var(--accent, #ffb020); stroke-width: 1.8; stroke-linecap: round; }
+.ge-info-dial-sundot { fill: var(--accent, #ffb020); stroke: rgba(255, 255, 255, 0.85); stroke-width: 1; filter: drop-shadow(0 0 3px rgba(255, 176, 32, 0.8)); }
+.ge-info-dial-shadow line { stroke: #0b0e14; stroke-width: 3; stroke-linecap: round; }
+.ge-info-dial-shadow polygon { fill: #0b0e14; stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.6; }
+.ge-info-dial-hub { fill: var(--text, #e8edf5); }
+.ge-info-dial-down .ge-info-dial-sun { opacity: 0.4; }
+.ge-info-dial-down .ge-info-dial-shadow,
+.ge-info-dial-empty .ge-info-dial-sun,
+.ge-info-dial-empty .ge-info-dial-shadow { opacity: 0; }
+
+.ge-info-readouts { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ge-info-readout { display: flex; flex-direction: column; }
+.ge-info-bigrow { display: flex; align-items: baseline; gap: 6px; }
+.ge-info-big { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.ge-info-big.ge-info-below { color: var(--muted, #8b96a8); }
+.ge-info-dir { color: var(--accent, #ffb020); font-weight: 600; font-size: 13px; }
+
+.ge-info-chip {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text, #e8edf5);
+}
+.ge-info-chip[data-status='day'] { background: rgba(255, 176, 32, 0.18); color: #ffd27a; }
+.ge-info-chip[data-status='golden'] { background: rgba(255, 140, 40, 0.25); color: #ffb35c; }
+.ge-info-chip[data-status='civil'] { background: rgba(120, 140, 255, 0.22); color: #b8c3ff; }
+.ge-info-chip[data-status='nautical'] { background: rgba(80, 100, 220, 0.22); color: #9eacf5; }
+.ge-info-chip[data-status='astro'] { background: rgba(60, 60, 160, 0.3); color: #9a9ee0; }
+.ge-info-chip[data-status='night'] { background: rgba(255, 255, 255, 0.06); color: var(--muted, #8b96a8); }
+
+/* Sections */
+.ge-info-section { padding: 8px 0 4px; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)); }
+.ge-info-section:last-child { border-bottom: 0; }
+.ge-info-section > summary { cursor: pointer; list-style: none; padding-bottom: 4px; user-select: none; }
+.ge-info-section > summary::-webkit-details-marker { display: none; }
+.ge-info-section > summary::before { content: '▸'; display: inline-block; width: 12px; transition: transform 0.15s; }
+.ge-info-section[open] > summary::before { transform: rotate(90deg); }
+
+.ge-info-row { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+.ge-info-key { color: var(--muted, #8b96a8); white-space: nowrap; }
+.ge-info-val { text-align: right; font-weight: 500; white-space: nowrap; }

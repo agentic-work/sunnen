@@ -1,0 +1,199 @@
+/* 3D views: Space, Sky and Split. The host covers the map area. */
+.ge-space {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  background: #02040a;
+}
+.ge-space[hidden] { display: none; }
+.ge-space-pane {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.ge-space-pane[hidden] { display: none; }
+.ge-space-pane > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+/* In split view the sky pane stops at the sidebar so the two views sit side by side. */
+.ge-space[data-view='split'] .ge-space-pane--sky { border-left: 1px solid var(--border-strong); }
+#app:not(.ge-sidebar-collapsed) .ge-space[data-view='split'],
+#app:not(.ge-sidebar-collapsed) .ge-space[data-view='sky'] { right: calc(var(--sidebar-w) + 2 * var(--gap)); }
+
+.ge-space-bar {
+  position: absolute;
+  left: var(--gap);
+  top: calc(var(--gap) + var(--topbar-h) + 10px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: calc(100% - 2 * var(--gap));
+}
+.ge-space-seg {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.ge-space-seg[hidden], .ge-space-btn[hidden] { display: none; }
+.ge-space-btn {
+  height: var(--ctl-h);
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 500 12px var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ge-space-btn:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+.ge-space-btn.is-active { color: #111; background: var(--accent); }
+.ge-space-frame, .ge-space-bar > .ge-space-btn {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--text);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.ge-space-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--gap) + var(--timebar-h, 56px) + 24px);
+  transform: translateX(-50%);
+  z-index: 5;
+  max-width: min(92%, 720px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 14, 21, .6);
+  color: var(--muted);
+  font: 12px var(--font);
+  text-align: center;
+  pointer-events: none;
+}
+.ge-space[data-view='split'] .ge-space-pane--space .ge-space-bar { top: calc(var(--gap) + var(--topbar-h) + 10px); }
+
+.ge-space-credits {
+  position: absolute;
+  left: calc(var(--gap) + 4px);
+  bottom: calc(var(--gap) + var(--timebar-h, 56px) + 6px);
+  z-index: 5;
+  font-size: 10px;
+  color: rgba(232, 237, 245, .45);
+  pointer-events: none;
+}
+
+/* Sky pane: its toolbar sits at the top; in split view the space pane's bar is on the left. */
+.ge-space[data-view='sky'] .ge-space-bar--sky { left: var(--gap); }
+/* In split view the top bar spans the sky pane's top-left; put its toolbar on the right. */
+.ge-space[data-view='split'] .ge-space-bar--sky { left: auto; right: 12px; }
+/* Narrow panes: the hint would sit on the seasons bar. */
+.ge-space[data-view='split'] .ge-space-hint { display: none; }
+.ge-space-toggle.is-on { color: #cfe0ff; }
+
+/* Seasons bar */
+.ge-seasons {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--gap) + var(--timebar-h, 56px) + 66px);
+  z-index: 5;
+  width: min(760px, calc(100% - 2 * var(--gap)));
+  padding: 8px 12px 6px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font: 12px var(--font);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.ge-seasons[hidden] { display: none; }
+.ge-space[data-view='space'] .ge-seasons { left: calc(50% - (var(--sidebar-w) + 2 * var(--gap)) / 2); }
+#app.ge-sidebar-collapsed .ge-space[data-view='space'] .ge-seasons { left: 50%; }
+.ge-seasons-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 6px; }
+.ge-seasons-title { font-weight: 600; }
+.ge-seasons-lean { color: #9fd0ff; }
+.ge-seasons-noon { color: var(--muted); flex: 1 1 auto; }
+.ge-seasons-play {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font: 600 11.5px var(--font);
+  cursor: pointer;
+}
+.ge-seasons-play.is-active, .ge-seasons-play:hover { background: var(--accent); color: #111; border-color: var(--accent); }
+.ge-seasons-track {
+  position: relative;
+  height: 38px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.ge-seasons-bands { position: absolute; inset: 14px 0 0; border-radius: 6px; overflow: hidden; }
+.ge-seasons-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: rgba(10, 14, 21, .8);
+}
+.ge-seasons-band--winter { background: #5f8fd6; }
+.ge-seasons-band--spring { background: #6fc08a; }
+.ge-seasons-band--summer { background: #f0b04a; }
+.ge-seasons-band--autumn { background: #d9814a; }
+.ge-seasons-marks { position: absolute; inset: 0; pointer-events: none; }
+.ge-seasons-mark { position: absolute; top: 11px; bottom: 0; width: 0; border-left: 2px solid rgba(255, 255, 255, .85); }
+.ge-seasons-mark span {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 9.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ge-seasons-thumb {
+  position: absolute;
+  top: 10px;
+  bottom: -4px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(10, 14, 21, .9), 0 0 10px rgba(255, 255, 255, .6);
+  pointer-events: none;
+}
+.ge-seasons-months { position: relative; height: 12px; margin-top: 2px; }
+.ge-seasons-months span { position: absolute; transform: translateX(-50%); font-size: 9.5px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .ge-space[data-view='split'] { flex-direction: column; }
+  .ge-space[data-view='split'] .ge-space-pane--sky { border-left: 0; border-top: 1px solid var(--border-strong); }
+  #app:not(.ge-sidebar-collapsed) .ge-space[data-view='split'],
+  #app:not(.ge-sidebar-collapsed) .ge-space[data-view='sky'] { right: 0; }
+  .ge-space-hint, .ge-space-credits { display: none; }
+  .ge-seasons { bottom: calc(var(--gap) + 40px + var(--timebar-h, 56px) + 8px); }
+  .ge-seasons-noon { display: none; }
+}

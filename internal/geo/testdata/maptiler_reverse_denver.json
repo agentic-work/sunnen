@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "neighbourhood.30216",
+      "text": "Capitol Hill",
+      "place_name": "Capitol Hill, Denver, Colorado, United States",
+      "place_type": ["neighbourhood"],
+      "relevance": 1,
+      "center": [-104.9799213, 39.7358754],
+      "bbox": [-104.9873799, 39.7256076, -104.9729658, 39.7400264],
+      "geometry": {"type": "Point", "coordinates": [-104.9799213, 39.7358754]},
+      "properties": {"country_code": "us"},
+      "context": [
+        {"id": "municipality.1146574", "text": "Denver", "country_code": "us"},
+        {"id": "region.2052", "text": "Colorado", "country_code": "us"},
+        {"id": "country.5", "text": "United States", "country_code": "us"}
+      ]
+    }
+  ],
+  "query": [-104.9849, 39.7392]
+}

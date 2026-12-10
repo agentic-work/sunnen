@@ -1,0 +1,13 @@
+build/bin
+/dist/
+e2e/artifacts/
+frontend/package.json.md5
+node_modules
+frontend/dist/*
+!frontend/dist/.gitkeep
+.DS_Store
+build/release/
+build/dmg/
+build/notarize-*/
+build/notary.log
+build/windows/installer/tmp/

@@ -1,0 +1,204 @@
+{
+  "coreHosts": [
+    "gibs.earthdata.nasa.gov",
+    "s3.amazonaws.com",
+    "nominatim.openstreetmap.org"
+  ],
+  "corePaths": {
+    "s3.amazonaws.com": "/elevation-tiles-prod/"
+  },
+  "sources": [
+    {
+      "id": "maptiler",
+      "name": "MapTiler maps",
+      "provider": "MapTiler",
+      "feature": "basemap",
+      "what": "Street-level satellite imagery, streets and place labels for the four base maps, and place search.",
+      "coverage": "Global, down to street level.",
+      "licence": "Your own MapTiler account. The Free plan is for personal or non-commercial use, 100,000 requests a month, and MapTiler asks for its logo on the map.",
+      "attribution": "© MapTiler © OpenStreetMap contributors",
+      "attributionUrl": "https://www.maptiler.com/copyright/",
+      "docsUrl": "https://docs.maptiler.com/cloud/api/authentication-key/",
+      "defaultOn": true,
+      "hosts": ["api.maptiler.com"],
+      "key": {
+        "pattern": "^[A-Za-z0-9_-]{8,64}$",
+        "env": "SUNNEN_MAPTILER_KEY",
+        "signupUrl": "https://cloud.maptiler.com/account/keys/",
+        "allowance": "Free plan: 100,000 requests a month; the service pauses until the next month when that is used up.",
+        "steps": [
+          "Open the MapTiler keys page and sign in or create a free account.",
+          "Click New key, or use the default key that is already there.",
+          "Leave Allowed HTTP origins empty: a desktop app has no web address to restrict the key to.",
+          "Copy the key and paste it here."
+        ]
+      }
+    },
+    {
+      "id": "gibs-imerg",
+      "name": "NASA IMERG precipitation",
+      "provider": "NASA EOSDIS GIBS",
+      "feature": "weather",
+      "what": "Satellite-measured rain and snow rate every 30 minutes. It is the global past half of the weather timeline.",
+      "coverage": "Global. About 5 to 6 hours behind live.",
+      "licence": "Free and open NASA data. No key.",
+      "attribution": "Precipitation: NASA GPM IMERG (GIBS)",
+      "attributionUrl": "https://earthdata.nasa.gov/gibs",
+      "docsUrl": "https://nasa-gibs.github.io/gibs-api-docs/",
+      "defaultOn": false,
+      "hosts": ["gibs.earthdata.nasa.gov"]
+    },
+    {
+      "id": "gibs-overlays",
+      "name": "NASA daily imagery overlays",
+      "provider": "NASA EOSDIS GIBS",
+      "feature": "overlays",
+      "what": "Optional daily satellite layers drawn over the base map for the day on the time bar.",
+      "coverage": "Global, one picture a day. Today's picture fills in as the satellites pass.",
+      "licence": "Free and open NASA data. No key.",
+      "attribution": "Imagery: NASA EOSDIS GIBS",
+      "attributionUrl": "https://earthdata.nasa.gov/gibs",
+      "docsUrl": "https://nasa-gibs.github.io/gibs-api-docs/available-visualizations/",
+      "defaultOn": false,
+      "hosts": ["gibs.earthdata.nasa.gov"],
+      "layers": [
+        { "id": "truecolor", "name": "True colour", "what": "What the Earth looked like that day (VIIRS, NOAA-20)." },
+        { "id": "clouds", "name": "Clouds", "what": "Daytime cloud fraction (MODIS, Aqua)." },
+        { "id": "fires", "name": "Fires", "what": "Fires and other thermal anomalies (VIIRS, NOAA-20, 375 m)." },
+        { "id": "snow", "name": "Snow cover", "what": "Snow cover (VIIRS, NOAA-20)." },
+        { "id": "seaice", "name": "Sea ice", "what": "Sea ice concentration (GHRSST MUR)." },
+        { "id": "nightlights", "name": "Night lights", "what": "City lights, moonlit cloud and aurora seen at night (VIIRS day/night band, NOAA-20)." }
+      ]
+    },
+    {
+      "id": "iem",
+      "name": "NEXRAD radar and HRRR forecast",
+      "provider": "Iowa Environmental Mesonet",
+      "feature": "weather",
+      "what": "The US radar mosaic every 5 minutes for any past time, and HRRR model reflectivity up to 18 hours ahead. Used when the map is zoomed in over the United States.",
+      "coverage": "Contiguous United States.",
+      "licence": "Public domain; the Iowa Environmental Mesonet asks to be credited. No key.",
+      "attribution": "NEXRAD radar and HRRR forecast: Iowa Environmental Mesonet",
+      "attributionUrl": "https://mesonet.agron.iastate.edu/",
+      "docsUrl": "https://mesonet.agron.iastate.edu/ogc/",
+      "defaultOn": false,
+      "hosts": ["mesonet.agron.iastate.edu"]
+    },
+    {
+      "id": "rainviewer",
+      "name": "RainViewer radar",
+      "provider": "RainViewer",
+      "feature": "weather",
+      "what": "A worldwide radar mosaic for the last two hours, in 10-minute steps.",
+      "coverage": "Wherever weather radars exist, last 2 hours only. Low zoom only (level 7).",
+      "licence": "Free for personal and educational use only. Credit is required. No key.",
+      "attribution": "Weather data by RainViewer",
+      "attributionUrl": "https://www.rainviewer.com/",
+      "docsUrl": "https://www.rainviewer.com/api.html",
+      "defaultOn": false,
+      "hosts": ["api.rainviewer.com", "tilecache.rainviewer.com"],
+      "note": "RainViewer removed its future (nowcast) frames on 1 January 2026, so it only covers the past."
+    },
+    {
+      "id": "openmeteo",
+      "name": "Open-Meteo forecast",
+      "provider": "Open-Meteo",
+      "feature": "weather",
+      "what": "Forecast precipitation for the week ahead, sampled on a coarse grid and drawn as forecast dots: the future half of the weather timeline. Also the temperature, pressure and cloud readings in the Earth in motion card.",
+      "coverage": "Global, hourly, up to 16 days ahead (the timeline uses 7).",
+      "licence": "Free for non-commercial use only (no subscriptions, no advertising), under CC BY 4.0. No key.",
+      "attribution": "Weather data by Open-Meteo.com",
+      "attributionUrl": "https://open-meteo.com/",
+      "docsUrl": "https://open-meteo.com/en/docs",
+      "defaultOn": true,
+      "hosts": ["api.open-meteo.com", "archive-api.open-meteo.com"],
+      "note": "Free limit: 10,000 calls a day. Each grid point counts as a call, so the grid is coarse and is kept for an hour."
+    },
+    {
+      "id": "accuweather",
+      "name": "AccuWeather",
+      "provider": "AccuWeather",
+      "feature": "account",
+      "what": "Stores and checks your own AccuWeather key. Nothing from AccuWeather is drawn on the map yet.",
+      "coverage": "Global point forecasts. Radar and satellite imagery need a Prime or Elite plan.",
+      "licence": "Your own AccuWeather account. Its terms forbid mixing AccuWeather data with any other weather information and require the AccuWeather logo wherever its data is shown.",
+      "attribution": "AccuWeather",
+      "attributionUrl": "https://www.accuweather.com/",
+      "docsUrl": "https://developer.accuweather.com/documentation/terms-of-use",
+      "defaultOn": false,
+      "hosts": ["dataservice.accuweather.com"],
+      "note": "Small allowance: the free trial lasts 14 days at 500 requests a day; after that a paid plan is needed. Checking the key uses one request.",
+      "key": {
+        "pattern": "^[A-Za-z0-9_-]{8,128}$",
+        "env": "SUNNEN_ACCUWEATHER_KEY",
+        "signupUrl": "https://developer.accuweather.com/",
+        "allowance": "Free trial: 14 days, 500 requests a day. Checking the key uses one request.",
+        "steps": [
+          "Open the AccuWeather developer site and create an account.",
+          "Choose a Core Weather package (the free trial is enough to check a key).",
+          "Copy the API key shown for that subscription and paste it here."
+        ]
+      }
+    },
+    {
+      "id": "usgs",
+      "name": "USGS earthquakes",
+      "provider": "U.S. Geological Survey",
+      "feature": "quakes",
+      "what": "Earthquakes of magnitude 2.5 and above from the past 7 days, shown as they happened along the timeline.",
+      "coverage": "Global. The feed updates every minute.",
+      "licence": "Public domain (US Government). No key.",
+      "attribution": "Earthquakes: USGS",
+      "attributionUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+      "docsUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+      "defaultOn": false,
+      "hosts": ["earthquake.usgs.gov"]
+    },
+    {
+      "id": "swpc",
+      "name": "NOAA aurora forecast",
+      "provider": "NOAA Space Weather Prediction Center",
+      "feature": "aurora",
+      "what": "The OVATION aurora oval: where the northern and southern lights are likely in the next 30 to 90 minutes.",
+      "coverage": "Both polar regions. Now only: there is no archive or longer forecast in this feed.",
+      "licence": "Public domain (US Government). No key.",
+      "attribution": "Aurora: NOAA SWPC OVATION",
+      "attributionUrl": "https://www.spaceweather.gov/products/aurora-30-minute-forecast",
+      "docsUrl": "https://www.spaceweather.gov/products/aurora-30-minute-forecast",
+      "defaultOn": false,
+      "hosts": ["services.swpc.noaa.gov"]
+    },
+    {
+      "id": "nhc",
+      "name": "NOAA hurricane tracks",
+      "provider": "NOAA National Hurricane Center",
+      "feature": "storms",
+      "what": "Active tropical storms: where they have been, the forecast track and the cone of uncertainty.",
+      "coverage": "Atlantic, East Pacific and Central Pacific only. Other oceans are not covered by this service.",
+      "licence": "Public domain (US Government). No key.",
+      "attribution": "Storms: NOAA NHC / CPHC",
+      "attributionUrl": "https://www.nhc.noaa.gov/gis/",
+      "docsUrl": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer",
+      "defaultOn": false,
+      "planned": true,
+      "hosts": ["mapservices.weather.noaa.gov"],
+      "note": "Not built yet. It is listed so you can see what is coming; nothing is contacted."
+    },
+    {
+      "id": "celestrak",
+      "name": "CelesTrak satellites",
+      "provider": "CelesTrak",
+      "feature": "satellites",
+      "what": "Orbits of the International Space Station and about 150 bright satellites, with the next visible pass for the chosen place.",
+      "coverage": "Global. Orbit data is refreshed at most every 2 hours.",
+      "licence": "Free public data. CelesTrak allows one download per data update (every 2 hours) and blocks clients that ask more often. No key.",
+      "attribution": "Orbits: CelesTrak",
+      "attributionUrl": "https://celestrak.org/",
+      "docsUrl": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
+      "defaultOn": false,
+      "planned": true,
+      "hosts": ["celestrak.org"],
+      "note": "Not built yet. It is listed so you can see what is coming; nothing is contacted."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunnen map dev</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #02040b; overflow: hidden; }
+    #map { position: absolute; inset: 0; }
+    #dbg {
+      position: absolute; top: 10px; left: 10px; z-index: 10; padding: 8px 10px;
+      font: 12px/1.6 system-ui, sans-serif; color: #e8edf5;
+      background: rgba(10, 14, 21, .8); border: 1px solid rgba(255,255,255,.15); border-radius: 8px;
+    }
+    #dbg label { display: block; }
+    #dbg input[type=range] { width: 220px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="dbg"></div>
+  <script type="module" src="/src/map/dev.ts"></script>
+</body>
+</html>
