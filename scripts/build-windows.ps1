@@ -3,7 +3,7 @@
 #   scripts\build-windows.ps1            unsigned installer
 #   scripts\build-windows.ps1 -Sign      sign Sunnen.exe, rebuild the installer around it, sign the installer
 #
-# Needs Go, Node, the Wails CLI (go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0)
+# Needs Go, Node, the Wails CLI (go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1)
 # and NSIS (makensis). The result is build\release\Sunnen-<version>-windows-x64-setup.exe.
 #
 # -Sign uses Azure Artifact Signing with whoever is signed in to `az` (that
@@ -32,7 +32,7 @@ function Need($name, $hint) {
 }
 
 $env:Path = "$env:Path;$env:USERPROFILE\go\bin;${env:ProgramFiles(x86)}\NSIS"
-Need wails 'go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0'
+Need wails 'go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1'
 Need makensis 'install NSIS'
 
 $version = (Get-Content wails.json -Raw | ConvertFrom-Json).info.productVersion

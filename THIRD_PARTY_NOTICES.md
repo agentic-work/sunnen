@@ -10,7 +10,8 @@ build, and the services and data the app shows. Versions are the ones pinned in 
 |---|---|---|
 | Go standard library, with `time/tzdata` (IANA tz database) | runtime, zone rules | BSD-3-Clause; tz data is public domain |
 | `github.com/agentic-work/solar` (copy in `third_party/solar`) | sun position, events, terminator | MIT |
-| `github.com/wailsapp/wails/v2`, `github.com/wailsapp/go-webview2`, `github.com/wailsapp/mimetype` | desktop shell and WebView bridge | MIT |
+| `github.com/wailsapp/wails/v2`, `github.com/wailsapp/go-webview2` | desktop shell and WebView bridge | MIT |
+| `github.com/gabriel-vasile/mimetype` | content-type detection (Wails asset server) | MIT |
 | `github.com/ringsaturn/tzf/v2` | time zone of a coordinate | MIT |
 | `github.com/ringsaturn/tzf-dist` | time zone boundary data (from timezone-boundary-builder, which builds on OpenStreetMap) | code MIT; data ODbL 1.0 |
 | `github.com/zalando/go-keyring` | the operating system's key store | MIT |

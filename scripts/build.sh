@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 export PATH="$HOME/go/bin:/opt/homebrew/bin:$PATH"
 
-command -v wails >/dev/null || { echo "wails CLI not found (go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0)"; exit 1; }
+command -v wails >/dev/null || { echo "wails CLI not found (go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1)"; exit 1; }
 
 LDFLAGS="-s -w"
 echo "==> wails build -clean -platform darwin/universal -trimpath -ldflags \"$LDFLAGS\""

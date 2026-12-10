@@ -45,7 +45,7 @@ The pictures are from the built frontend in headless Chromium with software rend
 
 - Go **1.27.4+**
 - Node.js **24+** (LTS) and npm
-- Wails **v2** CLI: `go install github.com/wailsapp/wails/v2/cmd/wails@v2.16.0`, then check with `wails doctor`
+- Wails **v2** CLI: `go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1`, then check with `wails doctor`
 
 The Makefile adds `$HOME/go/bin` and `/opt/homebrew/bin` to `PATH`, so a `wails` installed with `go install` is found automatically.
 
