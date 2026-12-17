@@ -6,7 +6,7 @@ require (
 	github.com/agentic-work/solar v0.1.0
 	github.com/ringsaturn/tzf/v2 v2.3.0
 	github.com/wailsapp/wails/v2 v2.17.1
-	github.com/zalando/go-keyring v0.2.8
+	github.com/zalando/go-keyring v0.2.9
 )
 
 require (
