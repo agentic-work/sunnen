@@ -19,6 +19,6 @@
   "dependencies": {
     "astronomy-engine": "^2.1.19",
     "maplibre-gl": "^6.21.0",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   }
 }
